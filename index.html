@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft 1.21.11 Eternal World Checklist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="https://www.minecraft.net/etc.clientlibs/minecraft/clientlibs/main/resources/favicon-96x96.png">
+    <style>
+        :root {
+            --primary: #3a8c3a;
+            --secondary: #8b4513;
+            --accent: #ffaa00;
+            --light-bg: #f0f7f0;
+            --light-card: #ffffff;
+            --light-text: #333333;
+            --light-border: #cccccc;
+            --dark-bg: #1a2a1a;
+            --dark-card: #2a3a2a;
+            --dark-text: #e0e0e0;
+            --dark-border: #4a5a4a;
+            --completed: #4caf50;
+            --pending: #ff9800;
+            --category-misc: #9c27b0;
+            --category-building: #2196f3;
+            --category-exploration: #ff5722;
+            --category-redstone: #f44336;
+            --category-farming: #4caf50;
+            --category-combat: #795548;
+            --category-collection: #ff9800;
+            --category-achievement: #00bcd4;
+            --category-adventure: #ff4081;
+            --category-technical: #607d8b;
+            --category-decoration: #e91e63;
+            --difficulty-beginner: #4caf50;
+            --difficulty-easy: #8bc34a;
+            --difficulty-medium: #ff9800;
+            --difficulty-hard: #ff5722;
+            --difficulty-expert: #f44336;
+            --difficulty-master: #9c27b0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--light-bg);
+            color: var(--light-text);
+        }
+        
+        body.dark-mode {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-bottom: 3px solid var(--primary);
+            position: relative;
+        }
+        
+        h1 {
+            color: var(--primary);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .dark-mode .subtitle {
+            color: #d2691e;
+        }
+        
+        .mode-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mode-toggle:hover {
+            transform: scale(1.05);
+        }
+        
+        .progress-container {
+            background-color: var(--light-card);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .dark-mode .progress-container {
+            background-color: var(--dark-card);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .progress-bar {
+            height: 25px;
+            background-color: #e0e0e0;
+            border-radius: 15px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .dark-mode .progress-bar {
+            background-color: #3a4a3a;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 15px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .sorting-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 0;
+        }
+        
+        .sort-btn, .category-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: #e0e0e0;
+            color: #555;
+        }
+        
+        .dark-mode .sort-btn, .dark-mode .category-btn {
+            background-color: #3a4a3a;
+            color: #ccc;
+        }
+        
+        .sort-btn.active, .category-btn.active {
+            color: white;
+        }
+        
+        .sort-btn {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .sort-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .category-btn[data-category="all"] {
+            background-color: var(--primary);
+        }
+        
+        .category-btn[data-category="building"] {
+            background-color: var(--category-building);
+        }
+        
+        .category-btn[data-category="exploration"] {
+            background-color: var(--category-exploration);
+        }
+        
+        .category-btn[data-category="redstone"] {
+            background-color: var(--category-redstone);
+        }
+        
+        .category-btn[data-category="farming"] {
+            background-color: var(--category-farming);
+        }
+        
+        .category-btn[data-category="combat"] {
+            background-color: var(--category-combat);
+        }
+        
+        .category-btn[data-category="collection"] {
+            background-color: var(--category-collection);
+        }
+        
+        .category-btn[data-category="achievement"] {
+            background-color: var(--category-achievement);
+        }
+        
+        .category-btn[data-category="adventure"] {
+            background-color: var(--category-adventure);
+        }
+        
+        .category-btn[data-category="technical"] {
+            background-color: var(--category-technical);
+        }
+        
+        .category-btn[data-category="decoration"] {
+            background-color: var(--category-decoration);
+        }
+        
+        .category-btn[data-category="misc"] {
+            background-color: var(--category-misc);
+        }
+        
+        .checklist {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .checklist-item {
+            background-color: var(--light-card);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: flex-start;
+            border-left: 5px solid var(--primary);
+            position: relative;
+        }
+        
+        .dark-mode .checklist-item {
+            background-color: var(--dark-card);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .checklist-item.misc {
+            border-left-color: var(--category-misc);
+        }
+        
+        .checklist-item.building {
+            border-left-color: var(--category-building);
+        }
+        
+        .checklist-item.exploration {
+            border-left-color: var(--category-exploration);
+        }
+        
+        .checklist-item.redstone {
+            border-left-color: var(--category-redstone);
+        }
+        
+        .checklist-item.farming {
+            border-left-color: var(--category-farming);
+        }
+        
+        .checklist-item.combat {
+            border-left-color: var(--category-combat);
+        }
+        
+        .checklist-item.collection {
+            border-left-color: var(--category-collection);
+        }
+        
+        .checklist-item.achievement {
+            border-left-color: var(--category-achievement);
+        }
+        
+        .checklist-item.adventure {
+            border-left-color: var(--category-adventure);
+        }
+        
+        .checklist-item.technical {
+            border-left-color: var(--category-technical);
+        }
+        
+        .checklist-item.decoration {
+            border-left-color: var(--category-decoration);
+        }
+        
+        .checklist-item.completed {
+            opacity: 0.8;
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+        
+        .dark-mode .checklist-item.completed {
+            background-color: rgba(76, 175, 80, 0.2);
+        }
+        
+        .checkbox {
+            margin-right: 15px;
+            margin-top: 3px;
+        }
+        
+        .checkbox input {
+            display: none;
+        }
+        
+        .checkbox label {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .checkbox input:checked + label {
+            background-color: var(--completed);
+            border-color: var(--completed);
+        }
+        
+        .checkbox input:checked + label::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 16px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .item-content {
+            flex: 1;
+        }
+        
+        .item-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        
+        .dark-mode .item-title {
+            color: #5cd65c;
+        }
+        
+        .item-desc {
+            font-size: 0.95rem;
+            color: #666;
+        }
+        
+        .dark-mode .item-desc {
+            color: #aaa;
+        }
+        
+        .item-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .item-category, .item-difficulty {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .item-category.misc {
+            background-color: var(--category-misc);
+        }
+        
+        .item-category.building {
+            background-color: var(--category-building);
+        }
+        
+        .item-category.exploration {
+            background-color: var(--category-exploration);
+        }
+        
+        .item-category.redstone {
+            background-color: var(--category-redstone);
+        }
+        
+        .item-category.farming {
+            background-color: var(--category-farming);
+        }
+        
+        .item-category.combat {
+            background-color: var(--category-combat);
+        }
+        
+        .item-category.collection {
+            background-color: var(--category-collection);
+        }
+        
+        .item-category.achievement {
+            background-color: var(--category-achievement);
+        }
+        
+        .item-category.adventure {
+            background-color: var(--category-adventure);
+        }
+        
+        .item-category.technical {
+            background-color: var(--category-technical);
+        }
+        
+        .item-category.decoration {
+            background-color: var(--category-decoration);
+        }
+        
+        .item-difficulty.beginner {
+            background-color: var(--difficulty-beginner);
+        }
+        
+        .item-difficulty.easy {
+            background-color: var(--difficulty-easy);
+        }
+        
+        .item-difficulty.medium {
+            background-color: var(--difficulty-medium);
+        }
+        
+        .item-difficulty.hard {
+            background-color: var(--difficulty-hard);
+        }
+        
+        .item-difficulty.expert {
+            background-color: var(--difficulty-expert);
+        }
+        
+        .item-difficulty.master {
+            background-color: var(--difficulty-master);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--light-border);
+        }
+        
+        .dark-mode footer {
+            border-top: 1px solid var(--dark-border);
+            color: #aaa;
+        }
+        
+        .difficulty-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .difficulty-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .difficulty-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+        }
+        
+        .github-info {
+            background-color: var(--light-card);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .dark-mode .github-info {
+            background-color: var(--dark-card);
+        }
+        
+        .github-info h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .github-info code {
+            background-color: rgba(0,0,0,0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        
+        @media (max-width: 768px) {
+            .checklist {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .mode-toggle {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-top: 10px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cube"></i> Minecraft 1.21.11 Eternal World</h1>
+            <p class="subtitle">Your ultimate checklist for an everlasting Minecraft adventure - 250+ Goals!</p>
+            <button class="mode-toggle" id="modeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+        
+        <div class="github-info">
+            <h3><i class="fab fa-github"></i> GitHub Pages Ready</h3>
+            <p>This page is ready to deploy on GitHub Pages! Just save this file as <code>index.html</code> in your repository.</p>
+        </div>
+        
+        <div class="progress-container">
+            <h2>World Progress</h2>
+            <div class="progress-text">
+                <span id="completedCount">0</span> / <span id="totalCount">250</span> Goals Completed
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p>Keep checking off items as you complete them! Your progress is saved automatically in your browser.</p>
+        </div>
+        
+        <div class="controls">
+            <div class="sorting-controls">
+                <button class="sort-btn active" id="sortDefault">Default Order</button>
+                <button class="sort-btn" id="sortDifficulty">Sort by Difficulty</button>
+            </div>
+            
+            <div class="category-filter">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="building">Building</button>
+                <button class="category-btn" data-category="exploration">Exploration</button>
+                <button class="category-btn" data-category="redstone">Redstone</button>
+                <button class="category-btn" data-category="farming">Farming</button>
+                <button class="category-btn" data-category="combat">Combat</button>
+                <button class="category-btn" data-category="collection">Collection</button>
+                <button class="category-btn" data-category="achievement">Achievements</button>
+                <button class="category-btn" data-category="adventure">Adventure</button>
+                <button class="category-btn" data-category="technical">Technical</button>
+                <button class="category-btn" data-category="decoration">Decoration</button>
+                <button class="category-btn" data-category="misc">Misc</button>
+            </div>
+        </div>
+        
+        <div class="checklist" id="checklist">
+            <!-- Checklist items will be generated here -->
+        </div>
+        
+        <div class="difficulty-legend">
+            <div class="difficulty-legend-item">
+                <div class="difficulty-color" style="background-color: var(--difficulty-beginner);"></div>
+                <span>Beginner</span>
+            </div>
+            <div class="difficulty-legend-item">
+                <div class="difficulty-color" style="background-color: var(--difficulty-easy);"></div>
+                <span>Easy</span>
+            </div>
+            <div class="difficulty-legend-item">
+                <div class="difficulty-color" style="background-color: var(--difficulty-medium);"></div>
+                <span>Medium</span>
+            </div>
+            <div class="difficulty-legend-item">
+                <div class="difficulty-color" style="background-color: var(--difficulty-hard);"></div>
+                <span>Hard</span>
+            </div>
+            <div class="difficulty-legend-item">
+                <div class="difficulty-color" style="background-color: var(--difficulty-expert);"></div>
+                <span>Expert</span>
+            </div>
+            <div class="difficulty-legend-item">
+                <div class="difficulty-color" style="background-color: var(--difficulty-master);"></div>
+                <span>Master</span>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Minecraft Eternal World Checklist | Version 1.21.11 | Made with <i class="fas fa-heart" style="color: #ff5252;"></i> for Minecraft enthusiasts</p>
+            <p>Progress is saved in your browser's local storage | <a href="https://github.com" style="color: var(--primary);"><i class="fab fa-github"></i> Deploy on GitHub Pages</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // Checklist data with difficulty ratings - 250 goals in total
+        const checklistData = [
+            // Beginner (40 items)
+            { id: 1, title: "Build a Starter House", desc: "Construct your first shelter with basic amenities", category: "building", difficulty: "beginner" },
+            { id: 2, title: "Craft Wooden Tools", desc: "Create a full set of wooden tools", category: "achievement", difficulty: "beginner" },
+            { id: 3, title: "Craft Stone Tools", desc: "Upgrade to a full set of stone tools", category: "achievement", difficulty: "beginner" },
+            { id: 4, title: "Create a Furnace", desc: "Craft and use a furnace to smelt items", category: "achievement", difficulty: "beginner" },
+            { id: 5, title: "Build a Crafting Table", desc: "Create and use a crafting table", category: "achievement", difficulty: "beginner" },
+            { id: 6, title: "Make a Bed", desc: "Craft a bed and use it to set your spawn point", category: "achievement", difficulty: "beginner" },
+            { id: 7, title: "Craft a Chest", desc: "Create storage for your items", category: "achievement", difficulty: "beginner" },
+            { id: 8, title: "Cook Food", desc: "Cook raw meat in a furnace", category: "achievement", difficulty: "beginner" },
+            { id: 9, title: "Create Torches", desc: "Craft torches to light up your base", category: "achievement", difficulty: "beginner" },
+            { id: 10, title: "Build a Simple Farm", desc: "Plant and harvest wheat or carrots", category: "farming", difficulty: "beginner" },
+            { id: 11, title: "Tame a Wolf", desc: "Find and tame a wolf as a pet", category: "achievement", difficulty: "beginner" },
+            { id: 12, title: "Craft an Armor Set", desc: "Create a full set of leather armor", category: "achievement", difficulty: "beginner" },
+            { id: 13, title: "Mine Your First Diamonds", desc: "Find and mine at least 3 diamonds", category: "achievement", difficulty: "beginner" },
+            { id: 14, title: "Create an Iron Pickaxe", desc: "Craft an iron pickaxe to mine better ores", category: "achievement", difficulty: "beginner" },
+            { id: 15, title: "Build a Small Animal Pen", desc: "Create an enclosure for farm animals", category: "farming", difficulty: "beginner" },
+            { id: 16, title: "Craft a Shield", desc: "Create a shield for defense", category: "combat", difficulty: "beginner" },
+            { id: 17, title: "Build a Fence", desc: "Create fences to secure your area", category: "building", difficulty: "beginner" },
+            { id: 18, title: "Make a Door", desc: "Craft and place a wooden door", category: "building", difficulty: "beginner" },
+            { id: 19, title: "Create Glass", desc: "Smelt sand to make glass blocks", category: "building", difficulty: "beginner" },
+            { id: 20, title: "Build a Ladder", desc: "Craft ladders for vertical movement", category: "building", difficulty: "beginner" },
+            { id: 21, title: "Craft a Boat", desc: "Create a boat for water travel", category: "exploration", difficulty: "beginner" },
+            { id: 22, title: "Make a Map", desc: "Craft and use a map to navigate", category: "exploration", difficulty: "beginner" },
+            { id: 23, title: "Build a Simple Bridge", desc: "Construct a bridge over water or a ravine", category: "building", difficulty: "beginner" },
+            { id: 24, title: "Create a Sign", desc: "Craft and write on a sign", category: "building", difficulty: "beginner" },
+            { id: 25, title: "Make a Painting", desc: "Craft and place a painting for decoration", category: "decoration", difficulty: "beginner" },
+            { id: 26, title: "Build a Campfire", desc: "Create a campfire for light and cooking", category: "building", difficulty: "beginner" },
+            { id: 27, title: "Craft a Clock", desc: "Create a clock to tell time underground", category: "achievement", difficulty: "beginner" },
+            { id: 28, title: "Make a Compass", desc: "Craft a compass to find your spawn point", category: "achievement", difficulty: "beginner" },
+            { id: 29, title: "Build a Simple Dock", desc: "Create a small dock by water", category: "building", difficulty: "beginner" },
+            { id: 30, title: "Craft a Lead", desc: "Create a lead to move animals", category: "farming", difficulty: "beginner" },
+            { id: 31, title: "Make a Name Tag", desc: "Find and use a name tag on a mob", category: "farming", difficulty: "beginner" },
+            { id: 32, title: "Build a Cobblestone Generator", desc: "Create infinite cobblestone with lava and water", category: "building", difficulty: "beginner" },
+            { id: 33, title: "Craft a Stonecutter", desc: "Create a stonecutter for detailed stone work", category: "building", difficulty: "beginner" },
+            { id: 34, title: "Build a Simple Item Frame", desc: "Create and use an item frame for display", category: "decoration", difficulty: "beginner" },
+            { id: 35, title: "Make a Flower Pot", desc: "Craft and place a flower pot with a plant", category: "decoration", difficulty: "beginner" },
+            { id: 36, title: "Build a Small Library", desc: "Create a room with bookshelves", category: "building", difficulty: "beginner" },
+            { id: 37, title: "Craft a Grindstone", desc: "Create a grindstone to repair tools", category: "achievement", difficulty: "beginner" },
+            { id: 38, title: "Build a Simple Watchtower", desc: "Construct a small tower for a better view", category: "building", difficulty: "beginner" },
+            { id: 39, title: "Make a Banner", desc: "Craft and customize a banner", category: "decoration", difficulty: "beginner" },
+            { id: 40, title: "Build a Small Pond", desc: "Create an artificial pond with fish", category: "decoration", difficulty: "beginner" },
+            
+            // Easy (50 items)
+            { id: 41, title: "Create an Enchanting Table", desc: "Craft and place an enchanting table", category: "achievement", difficulty: "easy" },
+            { id: 42, title: "Build an Automatic Storage System", desc: "Build an item sorter and storage room", category: "building", difficulty: "easy" },
+            { id: 43, title: "Construct a Mob Farm", desc: "Build a farm to collect mob drops automatically", category: "building", difficulty: "easy" },
+            { id: 44, title: "Create an Enchanting Room", desc: "Build a dedicated room with max-level enchantment table", category: "building", difficulty: "easy" },
+            { id: 45, title: "Build a Village Trading Hall", desc: "Create a hall with all villager professions", category: "building", difficulty: "easy" },
+            { id: 46, title: "Create a Map Wall", desc: "Build a wall with fully explored maps of your world", category: "building", difficulty: "easy" },
+            { id: 47, title: "Create a Crop Farm", desc: "Build a farm for all crop types", category: "farming", difficulty: "easy" },
+            { id: 48, title: "Create an Animal Farm", desc: "Build a farm for all animal types", category: "farming", difficulty: "easy" },
+            { id: 49, title: "Build a Bee Farm", desc: "Create a farm that automatically harvests honey and honeycombs", category: "farming", difficulty: "easy" },
+            { id: 50, title: "Build a Cactus Farm", desc: "Create a farm that automatically harvests cactus", category: "farming", difficulty: "easy" },
+            { id: 51, title: "Create a Bamboo Farm", desc: "Build a farm that automatically harvests bamboo", category: "farming", difficulty: "easy" },
+            { id: 52, title: "Build a Kelp Farm", desc: "Create a farm that automatically harvests kelp", category: "farming", difficulty: "easy" },
+            { id: 53, title: "Create a Pumpkin/Melon Farm", desc: "Build a farm that automatically harvests pumpkins and melons", category: "farming", difficulty: "easy" },
+            { id: 54, title: "Build a Cocoa Bean Farm", desc: "Create a farm that automatically harvests cocoa beans", category: "farming", difficulty: "easy" },
+            { id: 55, title: "Create a Fishing Farm", desc: "Build an AFK fishing farm", category: "farming", difficulty: "easy" },
+            { id: 56, title: "Build a Flower Farm", desc: "Create a farm that produces all flower types", category: "farming", difficulty: "easy" },
+            { id: 57, title: "Create a Rooted Dirt Farm", desc: "Build a farm that produces rooted dirt and hanging roots", category: "farming", difficulty: "easy" },
+            { id: 58, title: "Build a Glow Berry Farm", desc: "Create a farm that produces glow berries", category: "farming", difficulty: "easy" },
+            { id: 59, title: "Collect Every Flower", desc: "Gather every type of flower in the game", category: "collection", difficulty: "easy" },
+            { id: 60, title: "Collect Every Sapling", desc: "Obtain every type of tree sapling", category: "collection", difficulty: "easy" },
+            { id: 61, title: "Collect Every Type of Wool", desc: "Obtain every color of wool", category: "collection", difficulty: "easy" },
+            { id: 62, title: "Collect Every Food Item", desc: "Obtain every type of food in the game", category: "collection", difficulty: "easy" },
+            { id: 63, title: "Collect Every Dye Color", desc: "Gather all 16 dye colors", category: "collection", difficulty: "easy" },
+            { id: 64, title: "Collect All Coral Blocks", desc: "Gather every color of coral block", category: "collection", difficulty: "easy" },
+            { id: 65, title: "Collect Every Type of Stone", desc: "Obtain all variants of stone blocks", category: "collection", difficulty: "easy" },
+            { id: 66, title: "Collect Every Type of Wood", desc: "Gather all wood types and their variants", category: "collection", difficulty: "easy" },
+            { id: 67, title: "Collect All Ores", desc: "Mine and collect every type of ore", category: "collection", difficulty: "easy" },
+            { id: 68, title: "Craft a Jukebox", desc: "Create a jukebox and play a music disc", category: "achievement", difficulty: "easy" },
+            { id: 69, title: "Brew a Potion", desc: "Brew any potion using a brewing stand", category: "achievement", difficulty: "easy" },
+            { id: 70, title: "Enchant an Item", desc: "Use an enchantment table to enchant an item", category: "achievement", difficulty: "easy" },
+            { id: 71, title: "Trade with a Villager", desc: "Make your first trade with a villager", category: "achievement", difficulty: "easy" },
+            { id: 72, title: "Cure a Zombie Villager", desc: "Cure a zombie villager back to normal", category: "achievement", difficulty: "easy" },
+            { id: 73, title: "Tame a Cat", desc: "Tame an ocelot into a cat", category: "achievement", difficulty: "easy" },
+            { id: 74, title: "Build a Snow Golem", desc: "Create a snow golem using snow blocks and a pumpkin", category: "achievement", difficulty: "easy" },
+            { id: 75, title: "Build an Iron Golem", desc: "Create an iron golem using iron blocks and a pumpkin", category: "achievement", difficulty: "easy" },
+            { id: 76, title: "Ride a Strider", desc: "Tame and ride a strider in the Nether", category: "achievement", difficulty: "easy" },
+            { id: 77, title: "Repair an Item with Mending", desc: "Use the mending enchantment to repair tools", category: "achievement", difficulty: "easy" },
+            { id: 78, title: "Build a Nether Portal", desc: "Create and activate a Nether portal", category: "exploration", difficulty: "easy" },
+            { id: 79, title: "Find a Village", desc: "Discover a village in the overworld", category: "exploration", difficulty: "easy" },
+            { id: 80, title: "Discover a Desert Temple", desc: "Find and loot a desert temple", category: "exploration", difficulty: "easy" },
+            { id: 81, title: "Find an Igloo with Basement", desc: "Discover an igloo with a hidden basement", category: "exploration", difficulty: "easy" },
+            { id: 82, title: "Locate a Shipwreck", desc: "Find and explore a shipwreck", category: "exploration", difficulty: "easy" },
+            { id: 83, title: "Discover an Ocean Ruin", desc: "Find and explore ocean ruins", category: "exploration", difficulty: "easy" },
+            { id: 84, title: "Find a Pillager Outpost", desc: "Locate and raid a pillager outpost", category: "exploration", difficulty: "easy" },
+            { id: 85, title: "Discover a Mineshaft", desc: "Find and explore an abandoned mineshaft", category: "exploration", difficulty: "easy" },
+            { id: 86, title: "Build a Simple Mob Grinder", desc: "Create a basic grinder for experience", category: "farming", difficulty: "easy" },
+            { id: 87, title: "Create an Automatic Smelter", desc: "Build a system that automatically smelts items", category: "redstone", difficulty: "easy" },
+            { id: 88, title: "Build a Chicken Cooker", desc: "Create an automatic chicken cooking farm", category: "farming", difficulty: "easy" },
+            { id: 89, title: "Construct a Sugar Cane Farm", desc: "Build an automatic sugar cane farm", category: "farming", difficulty: "easy" },
+            { id: 90, title: "Create a Mob Proof Perimeter", desc: "Build a lit area around your base to prevent mobs", category: "building", difficulty: "easy" },
+            
+            // Medium (60 items)
+            { id: 91, title: "Construct an Iron Golem Farm", desc: "Build a farm to collect iron automatically", category: "building", difficulty: "medium" },
+            { id: 92, title: "Construct an Enderman Farm", desc: "Build a farm in the End to collect ender pearls", category: "building", difficulty: "medium" },
+            { id: 93, title: "Build a Guardian Farm", desc: "Create a farm in an ocean monument", category: "building", difficulty: "medium" },
+            { id: 94, title: "Create a Mega Base", desc: "Build a massive main base with multiple sections", category: "building", difficulty: "medium" },
+            { id: 95, title: "Construct a Castle", desc: "Build a medieval castle with walls, towers, and a keep", category: "building", difficulty: "medium" },
+            { id: 96, title: "Build an Underground Base", desc: "Create a base hidden beneath the surface", category: "building", difficulty: "medium" },
+            { id: 97, title: "Create a Treehouse Village", desc: "Build interconnected houses in giant trees", category: "building", difficulty: "medium" },
+            { id: 98, title: "Construct a Pyramid", desc: "Build a massive pyramid with hidden chambers", category: "building", difficulty: "medium" },
+            { id: 99, title: "Build a Floating Island", desc: "Create an island floating in the sky with bridges", category: "building", difficulty: "medium" },
+            { id: 100, title: "Create a Redstone Laboratory", desc: "Build a dedicated room for redstone experiments", category: "building", difficulty: "medium" },
+            { id: 101, title: "Construct a Railway System", desc: "Build a network of powered rails connecting key locations", category: "building", difficulty: "medium" },
+            { id: 102, title: "Build an Aquarium", desc: "Create a glass underwater structure with marine life", category: "building", difficulty: "medium" },
+            { id: 103, title: "Create a Statue of Yourself", desc: "Build a giant statue of your Minecraft character", category: "building", difficulty: "medium" },
+            { id: 104, title: "Build a Japanese Temple", desc: "Construct a traditional Japanese-style temple", category: "building", difficulty: "medium" },
+            { id: 105, title: "Create a Lighthouse", desc: "Build a tall lighthouse on a coastal area", category: "building", difficulty: "medium" },
+            { id: 106, title: "Construct a Colosseum", desc: "Build a Roman-style colosseum for battles", category: "building", difficulty: "medium" },
+            { id: 107, title: "Build a Wizard Tower", desc: "Create a magical tower with enchanting facilities", category: "building", difficulty: "medium" },
+            { id: 108, title: "Create an Underwater Base", desc: "Build a base completely submerged underwater", category: "building", difficulty: "medium" },
+            { id: 109, title: "Build a 3x3 Piston Door", desc: "Create a hidden door using pistons", category: "redstone", difficulty: "medium" },
+            { id: 110, title: "Create an Item Sorter", desc: "Build a system that automatically sorts items", category: "redstone", difficulty: "medium" },
+            { id: 111, title: "Build a Flying Machine", desc: "Create a machine that moves through the air", category: "redstone", difficulty: "medium" },
+            { id: 112, title: "Create an Automatic Farm", desc: "Build a farm that harvests and replants automatically", category: "redstone", difficulty: "medium" },
+            { id: 113, title: "Build a Secret Entrance", desc: "Create a hidden entrance using redstone", category: "redstone", difficulty: "medium" },
+            { id: 114, title: "Construct a Multi-Floor Elevator", desc: "Build an elevator that moves between floors", category: "redstone", difficulty: "medium" },
+            { id: 115, title: "Create a Combination Lock", desc: "Build a door that requires a code to open", category: "redstone", difficulty: "medium" },
+            { id: 116, title: "Build a Minecart Station", desc: "Create a station with automated minecart handling", category: "redstone", difficulty: "medium" },
+            { id: 117, title: "Create a Daylight Sensor System", desc: "Build lights that turn on automatically at night", category: "redstone", difficulty: "medium" },
+            { id: 118, title: "Build an Automatic Brewing System", desc: "Create a system that brews potions automatically", category: "redstone", difficulty: "medium" },
+            { id: 119, title: "Construct a Piston Extender Bridge", desc: "Build a bridge that extends when activated", category: "redstone", difficulty: "medium" },
+            { id: 120, title: "Create a Item Elevator", desc: "Build a system that transports items vertically", category: "redstone", difficulty: "medium" },
+            { id: 121, title: "Build a Redstone Clock", desc: "Create various types of redstone clocks for timing", category: "redstone", difficulty: "medium" },
+            { id: 122, title: "Build a Slime Farm", desc: "Create a farm in a slime chunk to collect slimeballs", category: "farming", difficulty: "medium" },
+            { id: 123, title: "Create a Dripstone Farm", desc: "Build a farm that produces pointed dripstone", category: "farming", difficulty: "medium" },
+            { id: 124, title: "Build a Moss Farm", desc: "Create a farm that produces moss blocks", category: "farming", difficulty: "medium" },
+            { id: 125, title: "Create a Nether Wart Farm", desc: "Build a farm in the Nether for nether wart", category: "farming", difficulty: "medium" },
+            { id: 126, title: "Build a Froglight Farm", desc: "Create a farm that produces froglights from frogs", category: "farming", difficulty: "medium" },
+            { id: 127, title: "Create a Sculk Farm", desc: "Build a farm that produces sculk blocks and sensors", category: "farming", difficulty: "medium" },
+            { id: 128, title: "Collect All Music Discs", desc: "Find all music discs available in the game", category: "collection", difficulty: "medium" },
+            { id: 129, title: "Collect Every Block", desc: "Obtain at least one of every obtainable block", category: "collection", difficulty: "medium" },
+            { id: 130, title: "Collect All Armor Trims", desc: "Find all armor trim templates", category: "collection", difficulty: "medium" },
+            { id: 131, title: "Collect Every Spawn Egg", desc: "Obtain every mob spawn egg", category: "collection", difficulty: "medium" },
+            { id: 132, title: "Collect Every Potion", desc: "Brew every type of potion", category: "collection", difficulty: "medium" },
+            { id: 133, title: "Collect All Banner Patterns", desc: "Obtain every banner pattern", category: "collection", difficulty: "medium" },
+            { id: 134, title: "Collect Every Enchanted Book", desc: "Obtain every enchantment as a book", category: "collection", difficulty: "medium" },
+            { id: 135, title: "Collect All Minecart Types", desc: "Obtain regular, chest, furnace, TNT, and hopper minecarts", category: "collection", difficulty: "medium" },
+            { id: 136, title: "Collect Every Terracotta Color", desc: "Gather every color of terracotta", category: "collection", difficulty: "medium" },
+            { id: 137, title: "Collect Every Glazed Terracotta", desc: "Obtain every pattern of glazed terracotta", category: "collection", difficulty: "medium" },
+            { id: 138, title: "Collect All Concrete Colors", desc: "Gather every color of concrete", category: "collection", difficulty: "medium" },
+            { id: 139, title: "Collect All Smithing Templates", desc: "Obtain every smithing template from structures", category: "collection", difficulty: "medium" },
+            { id: 140, title: "Collect Every Painting", desc: "Gather all painting variations", category: "collection", difficulty: "medium" },
+            { id: 141, title: "Build a Medieval Village", desc: "Create an entire medieval village with different buildings", category: "building", difficulty: "medium" },
+            { id: 142, title: "Construct a Skybridge Network", desc: "Build interconnected bridges between mountains", category: "building", difficulty: "medium" },
+            { id: 143, title: "Create a Water Elevator", desc: "Build a bubble column elevator using soul sand", category: "building", difficulty: "medium" },
+            { id: 144, title: "Build an Ice Boat Highway", desc: "Create a network of ice paths for fast boat travel", category: "building", difficulty: "medium" },
+            { id: 145, title: "Construct a Mob Museum", desc: "Build exhibits for every mob in the game", category: "building", difficulty: "medium" },
+            { id: 146, title: "Create a Tree Farm", desc: "Build an automatic tree farm", category: "farming", difficulty: "medium" },
+            { id: 147, title: "Build a Mob Head Museum", desc: "Collect and display all mob heads", category: "collection", difficulty: "medium" },
+            { id: 148, title: "Create a Potion Laboratory", desc: "Build a dedicated room for brewing potions", category: "building", difficulty: "medium" },
+            { id: 149, title: "Construct a Working Drawbridge", desc: "Build a functional drawbridge using redstone", category: "building", difficulty: "medium" },
+            { id: 150, title: "Build a Custom Nether Portal", desc: "Create a decorative portal with unique framing", category: "building", difficulty: "medium" },
+            
+            // Hard (50 items)
+            { id: 151, title: "Build a Nether Hub", desc: "Create a central hub in the Nether with ice roads", category: "building", difficulty: "hard" },
+            { id: 152, title: "Create a Zero-Tick Farm", desc: "Create a farm using zero-tick mechanics", category: "technical", difficulty: "hard" },
+            { id: 153, title: "Construct a Quarry", desc: "Build a machine that automatically mines large areas", category: "technical", difficulty: "hard" },
+            { id: 154, title: "Construct a Mob Switch", desc: "Build a device that controls mob spawning in chunks", category: "technical", difficulty: "hard" },
+            { id: 155, title: "Build a Perimeter", desc: "Clear out a massive area for technical builds", category: "technical", difficulty: "hard" },
+            { id: 156, title: "Construct a Gold Farm", desc: "Build a farm in the Nether for gold and XP", category: "technical", difficulty: "hard" },
+            { id: 157, title: "Build a Wither Skeleton Farm", desc: "Create a farm for wither skeleton skulls", category: "technical", difficulty: "hard" },
+            { id: 158, title: "Create a Shulker Farm", desc: "Build a farm that produces shulker shells", category: "technical", difficulty: "hard" },
+            { id: 159, title: "Construct a Blaze Farm", desc: "Build a farm in a Nether fortress for blaze rods", category: "technical", difficulty: "hard" },
+            { id: 160, title: "Build a Ghast Farm", desc: "Create a farm for ghast tears in the Nether", category: "technical", difficulty: "hard" },
+            { id: 161, title: "Create a Witch Farm", desc: "Build a farm that produces witch drops", category: "technical", difficulty: "hard" },
+            { id: 162, title: "Construct a Piglin Bartering Farm", desc: "Build an automatic piglin bartering system", category: "technical", difficulty: "hard" },
+            { id: 163, title: "Build an End Gateway Farm", desc: "Create a farm using end gateways for item transport", category: "technical", difficulty: "hard" },
+            { id: 164, title: "Create a Chunk Loader", desc: "Build a device that keeps chunks loaded", category: "technical", difficulty: "hard" },
+            { id: 165, title: "Construct a Redstone Calculator", desc: "Build a machine that performs calculations", category: "redstone", difficulty: "hard" },
+            { id: 166, title: "Construct a Working Computer", desc: "Build a redstone computer that can run programs", category: "redstone", difficulty: "hard" },
+            { id: 167, title: "Find a Stronghold", desc: "Locate a stronghold using Eyes of Ender", category: "exploration", difficulty: "hard" },
+            { id: 168, title: "Defeat the Ender Dragon", desc: "Travel to the End and defeat the dragon", category: "exploration", difficulty: "hard" },
+            { id: 169, title: "Explore an Ocean Monument", desc: "Find and conquer an ocean monument", category: "exploration", difficulty: "hard" },
+            { id: 170, title: "Discover a Woodland Mansion", desc: "Find and explore a woodland mansion", category: "exploration", difficulty: "hard" },
+            { id: 171, title: "Find All Biomes", desc: "Discover every biome in the game", category: "exploration", difficulty: "hard" },
+            { id: 172, title: "Locate a Nether Fortress", desc: "Find a fortress in the Nether", category: "exploration", difficulty: "hard" },
+            { id: 173, title: "Find a Bastion Remnant", desc: "Discover a bastion remnant in the Nether", category: "exploration", difficulty: "hard" },
+            { id: 174, title: "Discover an Ancient City", desc: "Find and explore an ancient city in the deep dark", category: "exploration", difficulty: "hard" },
+            { id: 175, title: "Find a Trial Chamber", desc: "Discover and complete a trial chamber", category: "exploration", difficulty: "hard" },
+            { id: 176, title: "Locate a Jungle Temple", desc: "Find and loot a jungle temple", category: "exploration", difficulty: "hard" },
+            { id: 177, title: "Find a Ruined Portal", desc: "Find a ruined portal in the overworld or Nether", category: "exploration", difficulty: "hard" },
+            { id: 178, title: "Find a Geode", desc: "Discover an amethyst geode underground", category: "exploration", difficulty: "hard" },
+            { id: 179, title: "Discover a Cherry Grove", desc: "Find the new cherry blossom biome", category: "exploration", difficulty: "hard" },
+            { id: 180, title: "Locate a Mangrove Swamp", desc: "Find the mangrove swamp biome", category: "exploration", difficulty: "hard" },
+            { id: 181, title: "Defeat a Wither", desc: "Summon and defeat the Wither boss", category: "combat", difficulty: "hard" },
+            { id: 182, title: "Defeat an Elder Guardian", desc: "Kill all three elder guardians in an ocean monument", category: "combat", difficulty: "hard" },
+            { id: 183, title: "Kill a Warden", desc: "Defeat the Warden in an ancient city", category: "combat", difficulty: "hard" },
+            { id: 184, title: "Defeat a Ravager", desc: "Kill a ravager during a raid", category: "combat", difficulty: "hard" },
+            { id: 185, title: "Complete a Raid", desc: "Trigger and successfully complete a raid", category: "combat", difficulty: "hard" },
+            { id: 186, title: "Get a Trident from a Drowned", desc: "Obtain a trident as a drop from a drowned", category: "combat", difficulty: "hard" },
+            { id: 187, title: "Get All Mob Heads", desc: "Collect wither skeleton, zombie, creeper, and skeleton heads", category: "combat", difficulty: "hard" },
+            { id: 188, title: "Create a Maxed-Out Sword", desc: "Craft a netherite sword with all enchantments", category: "combat", difficulty: "hard" },
+            { id: 189, title: "Create a Maxed-Out Bow", desc: "Craft a bow with all possible enchantments", category: "combat", difficulty: "hard" },
+            { id: 190, title: "Create a Maxed-Out Crossbow", desc: "Craft a crossbow with all possible enchantments", category: "combat", difficulty: "hard" },
+            { id: 191, title: "Kill Every Hostile Mob Type", desc: "Defeat every type of hostile mob at least once", category: "combat", difficulty: "hard" },
+            { id: 192, title: "Obtain a Beacon", desc: "Craft a beacon using a nether star", category: "achievement", difficulty: "hard" },
+            { id: 193, title: "Get Elytra", desc: "Obtain elytra wings from an End ship", category: "achievement", difficulty: "hard" },
+            { id: 194, title: "Craft a Netherite Tool", desc: "Upgrade a diamond tool to netherite", category: "achievement", difficulty: "hard" },
+            { id: 195, title: "Build a Conduit", desc: "Create and activate a conduit for underwater breathing", category: "achievement", difficulty: "hard" },
+            { id: 196, title: "Create a Wither Rose Farm", desc: "Build a farm that produces wither roses", category: "farming", difficulty: "hard" },
+            { id: 197, title: "Construct a Dual Wither Skeleton Farm", desc: "Build a farm for both wither skeletons and regular skeletons", category: "technical", difficulty: "hard" },
+            { id: 198, title: "Build a Custom Stronghold", desc: "Create your own stronghold with portal room", category: "building", difficulty: "hard" },
+            { id: 199, title: "Create an Ocean Monument Base", desc: "Convert an ocean monument into a base", category: "building", difficulty: "hard" },
+            { id: 200, title: "Build a Woodland Mansion Replica", desc: "Create your own woodland mansion", category: "building", difficulty: "hard" },
+            
+            // Expert (30 items)
+            { id: 201, title: "Create a World Eater", desc: "Build a machine that clears huge areas automatically", category: "technical", difficulty: "expert" },
+            { id: 202, title: "Construct a TNT Duper", desc: "Build a machine that duplicates TNT for clearing", category: "technical", difficulty: "expert" },
+            { id: 203, title: "Defeat the Ender Dragon with Only Bows", desc: "Challenge: Kill the dragon using only bows", category: "combat", difficulty: "expert" },
+            { id: 204, title: "Defeat the Wither Under 30 Seconds", desc: "Challenge: Kill the Wither in under 30 seconds", category: "combat", difficulty: "expert" },
+            { id: 205, title: "Kill 50 Mobs with a Single TNT", desc: "Set up a mob farm and kill 50+ mobs with one explosion", category: "combat", difficulty: "expert" },
+            { id: 206, title: "Defeat the Ender Dragon Without Destroying Crystals", desc: "Challenge: Kill the dragon without breaking any crystals", category: "combat", difficulty: "expert" },
+            { id: 207, title: "Complete All Advancements", desc: "Complete every advancement in the game", category: "achievement", difficulty: "expert" },
+            { id: 208, title: "Activate a Trial Spawner", desc: "Find and activate a trial spawner in a trial chamber", category: "achievement", difficulty: "expert" },
+            { id: 209, title: "Use a Wind Charge", desc: "Obtain and use a wind charge from a breeze", category: "achievement", difficulty: "expert" },
+            { id: 210, title: "Craft a Mace", desc: "Create the new mace weapon using breeze rods", category: "achievement", difficulty: "expert" },
+            { id: 211, title: "Reach the World Border", desc: "Travel to the world border at 30 million blocks", category: "achievement", difficulty: "expert" },
+            { id: 212, title: "Complete a Trial Chamber", desc: "Fully explore and complete a trial chamber", category: "adventure", difficulty: "expert" },
+            { id: 213, title: "Ride Every Rideable Mob", desc: "Ride horses, donkeys, mules, pigs, striders, and camels", category: "adventure", difficulty: "expert" },
+            { id: 214, title: "Tame an Allay", desc: "Find and tame an allay to help with item collection", category: "adventure", difficulty: "expert" },
+            { id: 215, title: "Rescue a Sniffer Egg", desc: "Find and hatch a sniffer egg from ocean ruins", category: "adventure", difficulty: "expert" },
+            { id: 216, title: "Complete All Trial Chamber Vaults", desc: "Unlock every vault in a trial chamber", category: "adventure", difficulty: "expert" },
+            { id: 217, title: "Defeat a Breeze", desc: "Kill a breeze mob in a trial chamber", category: "adventure", difficulty: "expert" },
+            { id: 218, title: "Create a Wind Charge Launcher", desc: "Build a device that launches wind charges", category: "adventure", difficulty: "expert" },
+            { id: 219, title: "Explore a Deep Dark City", desc: "Navigate an ancient city without triggering the warden", category: "adventure", difficulty: "expert" },
+            { id: 220, title: "Ride a Camel", desc: "Find and ride a camel in desert villages", category: "adventure", difficulty: "expert" },
+            { id: 221, title: "Find an Ancient City Portal", desc: "Discover the mysterious portal frame in ancient cities", category: "adventure", difficulty: "expert" },
+            { id: 222, title: "Collect All Sniffer Seeds", desc: "Find all ancient seeds that sniffers can dig up", category: "adventure", difficulty: "expert" },
+            { id: 223, title: "Create a Mob Museum", desc: "Capture and display every mob in the game", category: "adventure", difficulty: "expert" },
+            { id: 224, title: "Build a Bouncing Elevator", desc: "Create an elevator using slime blocks and honey", category: "adventure", difficulty: "expert" },
+            { id: 225, title: "Complete a Hardcore Raid", desc: "Defeat a raid on hard difficulty without dying", category: "adventure", difficulty: "expert" },
+            { id: 226, title: "Build a Full Netherite Beacon", desc: "Create a beacon with a full netherite pyramid", category: "achievement", difficulty: "expert" },
+            { id: 227, title: "Create a Perfect Diamond Beacon", desc: "Build a beacon with a full diamond pyramid", category: "achievement", difficulty: "expert" },
+            { id: 228, title: "Construct a Multi-Dimensional Hub", desc: "Create a hub connecting Overworld, Nether, and End", category: "building", difficulty: "expert" },
+            { id: 229, title: "Build a Working Redstone Computer", desc: "Create a functional computer with RAM and CPU", category: "redstone", difficulty: "expert" },
+            { id: 230, title: "Create a Mob Crusher", desc: "Build a system that automatically crushes mobs for loot", category: "technical", difficulty: "expert" },
+            
+            // Master (20 items)
+            { id: 231, title: "Create a Working Minecraft in Minecraft", desc: "Build a redstone computer that plays Minecraft", category: "misc", difficulty: "master" },
+            { id: 232, title: "Build a Netherite Beacon", desc: "Create a beacon with a netherite pyramid base", category: "misc", difficulty: "master" },
+            { id: 233, title: "Collect a Double Chest of Diamonds", desc: "Mine enough diamonds to fill a double chest", category: "misc", difficulty: "master" },
+            { id: 234, title: "Craft a Stack of Golden Apples", desc: "Craft 64 golden apples", category: "misc", difficulty: "master" },
+            { id: 235, title: "Build in Every Biome", desc: "Create at least one structure in each biome", category: "misc", difficulty: "master" },
+            { id: 236, title: "Make a Mob Grinder for Every Hostile Mob", desc: "Build farms for every hostile mob type", category: "misc", difficulty: "master" },
+            { id: 237, title: "Collect All Pottery Sherds", desc: "Find every pottery sherd from trail ruins", category: "collection", difficulty: "master" },
+            { id: 238, title: "Collect Every Record Fragment", desc: "Gather all disc fragments to craft music discs", category: "collection", difficulty: "master" },
+            { id: 239, title: "Collect All Trial Keys", desc: "Obtain every type of key from trial chambers", category: "collection", difficulty: "master" },
+            { id: 240, title: "Create a Parkour Course", desc: "Build an elaborate parkour course with obstacles", category: "adventure", difficulty: "master" },
+            { id: 241, title: "Fly with Fireworks", desc: "Use fireworks to boost while flying with elytra", category: "achievement", difficulty: "master" },
+            { id: 242, title: "Create a Custom Map", desc: "Create a custom map art using blocks", category: "decoration", difficulty: "master" },
+            { id: 243, title: "Create a Pixel Art", desc: "Build a large-scale pixel art of a character or object", category: "decoration", difficulty: "master" },
+            { id: 244, title: "Build a Roller Coaster", desc: "Construct a minecart roller coaster with loops", category: "decoration", difficulty: "master" },
+            { id: 245, title: "Create a Mini-Game", desc: "Design and build a mini-game for friends", category: "decoration", difficulty: "master" },
+            { id: 246, title: "Build a Working 8-Bit Computer", desc: "Create a fully functional 8-bit computer with redstone", category: "redstone", difficulty: "master" },
+            { id: 247, title: "Create a Massive Cathedral", desc: "Build a gigantic cathedral with intricate details", category: "building", difficulty: "master" },
+            { id: 248, title: "Construct a Floating City", desc: "Build an entire city floating in the sky", category: "building", difficulty: "master" },
+            { id: 249, title: "Create a Biome Dome", desc: "Build massive domes containing different biomes", category: "building", difficulty: "master" },
+            { id: 250, title: "Build a Monument to All Achievements", desc: "Create a massive monument showcasing everything you've done", category: "building", difficulty: "master" }
+        ];
+        
+        // DOM elements
+        const checklistEl = document.getElementById('checklist');
+        const modeToggle = document.getElementById('modeToggle');
+        const progressFill = document.getElementById('progressFill');
+        const completedCountEl = document.getElementById('completedCount');
+        const totalCountEl = document.getElementById('totalCount');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const sortDefaultBtn = document.getElementById('sortDefault');
+        const sortDifficultyBtn = document.getElementById('sortDifficulty');
+        
+        // State
+        let completedItems = JSON.parse(localStorage.getItem('minecraftChecklistCompleted')) || [];
+        let activeCategory = 'all';
+        let currentSort = 'default'; // 'default' or 'difficulty'
+        
+        // Difficulty order for sorting
+        const difficultyOrder = {
+            'beginner': 1,
+            'easy': 2,
+            'medium': 3,
+            'hard': 4,
+            'expert': 5,
+            'master': 6
+        };
+        
+        // Initialize
+        function init() {
+            totalCountEl.textContent = checklistData.length;
+            renderChecklist();
+            updateProgress();
+            setupEventListeners();
+            checkDarkModePreference();
+        }
+        
+        // Render checklist items
+        function renderChecklist() {
+            checklistEl.innerHTML = '';
+            
+            // Filter by category
+            let filteredItems = activeCategory === 'all' 
+                ? [...checklistData] 
+                : checklistData.filter(item => item.category === activeCategory);
+            
+            // Sort items based on current sort mode
+            if (currentSort === 'difficulty') {
+                filteredItems.sort((a, b) => {
+                    // First sort by difficulty level
+                    const diffCompare = difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty];
+                    // If same difficulty, sort by ID to maintain some order
+                    if (diffCompare === 0) {
+                        return a.id - b.id;
+                    }
+                    return diffCompare;
+                });
+            } else {
+                // Default sort by ID (original order)
+                filteredItems.sort((a, b) => a.id - b.id);
+            }
+            
+            // Render items
+            filteredItems.forEach(item => {
+                const isCompleted = completedItems.includes(item.id);
+                
+                const itemEl = document.createElement('div');
+                itemEl.className = `checklist-item ${item.category} ${isCompleted ? 'completed' : ''}`;
+                
+                itemEl.innerHTML = `
+                    <div class="checkbox">
+                        <input type="checkbox" id="item-${item.id}" ${isCompleted ? 'checked' : ''}>
+                        <label for="item-${item.id}"></label>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-title">${item.title}</div>
+                        <div class="item-desc">${item.desc}</div>
+                        <div class="item-meta">
+                            <div class="item-category ${item.category}">${item.category.charAt(0).toUpperCase() + item.category.slice(1)}</div>
+                            <div class="item-difficulty ${item.difficulty}">${item.difficulty.charAt(0).toUpperCase() + item.difficulty.slice(1)}</div>
+                        </div>
+                    </div>
+                `;
+                
+                checklistEl.appendChild(itemEl);
+                
+                // Add event listener to checkbox
+                const checkbox = itemEl.querySelector('input[type="checkbox"]');
+                checkbox.addEventListener('change', () => toggleItem(item.id));
+            });
+        }
+        
+        // Toggle item completion
+        function toggleItem(itemId) {
+            if (completedItems.includes(itemId)) {
+                completedItems = completedItems.filter(id => id !== itemId);
+            } else {
+                completedItems.push(itemId);
+            }
+            
+            localStorage.setItem('minecraftChecklistCompleted', JSON.stringify(completedItems));
+            updateProgress();
+            
+            // Re-render to update styling
+            const itemEl = document.querySelector(`#item-${itemId}`).closest('.checklist-item');
+            if (completedItems.includes(itemId)) {
+                itemEl.classList.add('completed');
+            } else {
+                itemEl.classList.remove('completed');
+            }
+        }
+        
+        // Update progress bar and count
+        function updateProgress() {
+            const completedCount = completedItems.length;
+            const totalCount = checklistData.length;
+            const percentage = Math.round((completedCount / totalCount) * 100);
+            
+            completedCountEl.textContent = completedCount;
+            progressFill.style.width = `${percentage}%`;
+        }
+        
+        // Set up event listeners
+        function setupEventListeners() {
+            // Dark/light mode toggle
+            modeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    modeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                    modeToggle.title = 'Switch to Light Mode';
+                } else {
+                    modeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                    modeToggle.title = 'Switch to Dark Mode';
+                }
+                
+                localStorage.setItem('minecraftChecklistDarkMode', document.body.classList.contains('dark-mode'));
+            });
+            
+            // Category filter buttons
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Update active category and re-render
+                    activeCategory = button.getAttribute('data-category');
+                    renderChecklist();
+                });
+            });
+            
+            // Sorting buttons
+            sortDefaultBtn.addEventListener('click', () => {
+                if (currentSort !== 'default') {
+                    currentSort = 'default';
+                    sortDefaultBtn.classList.add('active');
+                    sortDifficultyBtn.classList.remove('active');
+                    renderChecklist();
+                }
+            });
+            
+            sortDifficultyBtn.addEventListener('click', () => {
+                if (currentSort !== 'difficulty') {
+                    currentSort = 'difficulty';
+                    sortDifficultyBtn.classList.add('active');
+                    sortDefaultBtn.classList.remove('active');
+                    renderChecklist();
+                }
+            });
+            
+            // Make sure default sort button starts as active
+            sortDefaultBtn.classList.add('active');
+        }
+        
+        // Check for dark mode preference
+        function checkDarkModePreference() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const savedDarkMode = localStorage.getItem('minecraftChecklistDarkMode');
+            
+            // Use saved preference, then system preference, default to light
+            if (savedDarkMode !== null) {
+                if (savedDarkMode === 'true') {
+                    document.body.classList.add('dark-mode');
+                    modeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                }
+            } else if (prefersDark) {
+                document.body.classList.add('dark-mode');
+                modeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        }
+        
+        // Initialize the app
+        init();
+    </script>
+</body>
+</html>
